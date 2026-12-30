@@ -21,7 +21,7 @@ const scorebook=(()=>{
    <table class="scores" aria-label="${d.year} Grand Series results. Select a game for its line score.">
    <thead><tr><th>Game</th><th>Date</th><th>Visitor</th><th>Home</th><th>Inn.</th></tr></thead><tbody>${rows}</tbody></table>
    <div class="honors"><div><span class="kicker">Series MVP${d.champ!==d.mvpClub?' · '+city(d.mvpClub):''}</span>${d.mvp}</div><div><span class="kicker">${nick(d.champ)} manager</span>${d.manager}</div></div>
-   <div class="library"><button aria-haspopup="dialog" data-page="${last(d)}">Line scores</button><button aria-haspopup="dialog" data-page="players">Players &amp; MVP</button><button aria-haspopup="dialog" data-page="sources">Sources</button></div>`;
+   <div class="library"><button aria-haspopup="dialog" data-page="${last(d)}">Line scores</button><button aria-haspopup="dialog" data-page="players">Players &amp; MVP</button><button aria-haspopup="dialog" data-page="roster">Championship Roster</button><button aria-haspopup="dialog" data-page="sources">Sources</button></div>`;
  }
  function pageLink(page,text,current){
    const name=/^\d+$/.test(text)?' aria-label="Game '+text+'"':'';
@@ -49,7 +49,7 @@ const scorebook=(()=>{
    const d=active,{year,games,manager,coach,mvp,mvpClub}=d;
    const n=Number(page),isGame=Number.isInteger(n);
    book.querySelector('.kicker').textContent=year+'  /  Grand Series';
-   const tabs=pageLink(isGame?page:last(d),'Line scores',page)+pageLink('players','Players &amp; MVP',page)+pageLink('sources','Sources',page);
+   const tabs=pageLink(isGame?page:last(d),'Line scores',page)+pageLink('players','Players &amp; MVP',page)+pageLink('roster','Championship Roster',page)+pageLink('sources','Sources',page);
    let content='';
    if(isGame){
      const g=games[n], [a,b]=g.clubs;
@@ -76,6 +76,15 @@ const scorebook=(()=>{
      <p>Linked names open regular-season records on EAB. Names without a verified match appear as plain text.</p>
      ${extra?'<p>† The game log supplies the full name where a player report is missing.</p>':''}</div>
      <div class="lists">${clubs(d).map(appearances).join('')}</div>`;
+   }else if(page==='roster'){
+     heading.textContent='Championship Roster';
+     const photo='media/roster-'+year+'.png';
+     content=`<h3>${safe(d.champ)} &middot; ${year} Grand Champions</h3>
+     <p class="highlight">Manager: ${safe(manager)}</p>
+     <p>Championship-season roster as shown in OOTP history. This includes players pictured in the season record; it is not limited to Grand Series appearances.</p>
+     <a class="roster-open" href="${photo}" target="_blank" rel="noopener noreferrer">Open full-size roster &#8599;</a>
+     <a class="roster-photo" href="${photo}" target="_blank" rel="noopener noreferrer" aria-label="Open ${year} ${safe(d.champ)} championship roster at full size"><img src="${photo}" alt="${year} ${safe(d.champ)} championship-season roster, manager, player portraits and statistics" width="903" loading="eager"></a>
+     <p class="offnote">Source: OOTP Action Baseball League history, Champions view. Original championship roster imagery; generic OOTP trophy omitted.</p>`;
    }else{
      heading.textContent='Sources';
      const forum=year===1977?'post 5049449':'thread 347069';

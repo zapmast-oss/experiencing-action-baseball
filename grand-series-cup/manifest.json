@@ -1,9 +1,9 @@
 {
   "assets/clubs.js": "bba7c7d0d020ea8e663d07d50ccae08618d9ccbddf28184c08e9724d8efc1477",
   "assets/cup.js": "e0c1152bbe114f9a1bc7619c93f6315adbbd5c70763dbb4100a9b26194fd5b61",
-  "assets/exhibit.css": "670d715b9d425c590dc4ac67c2b3757037aaf531efbfeb72e8e416029e96164d",
+  "assets/exhibit.css": "f3559906e93f71efc8e224f785e023339447c13cc8889a880952b4c73e9a4059",
   "assets/park.png": "9e823862a85918079dd3bac585292fd667d81eab1707dce4373f865dd9799720",
-  "assets/scorebook.js": "9b7e58fd1dd89099902e4c2dce68d3e07aaa858cb0b263f6ce20a31f9ba4007e",
+  "assets/scorebook.js": "d291362cdde6287eaabf95cb619f7bd41455d1bf01e57368dbfee957be5e442c",
   "assets/seasons.js": "42c5a5a992e3a2ceb18c5315862fffcd2c2f7c42162320d84693619bcc724461",
   "assets/stories.js": "2634fbf27c5efba7fe4e6400f52a329d9c82c6bb4de7edac7867b58da723ae6b",
   "assets/viewer.js": "7ab4b962f8fa2c2bb4343fb146045fb88942594fdc6947573632e49e98ae201a",
@@ -13,5 +13,14 @@
   "media/04 Charter.png": "88598f125aa39588409398661f2f7f48f2d35f790c9443be08fd1eccb1dd3e25",
   "media/05 Inaugural plates.png": "b363a6bdeb70439bc92da7adcdc9a361e8da9ca0335ebf3d3f5e0a08db843041",
   "media/The Grand Series Cup - silent.mp4": "c3e92cfa2196a17d30a2a5c93a312ad0df9fe6ec6ccc90942827e469d52f9c8e",
-  "media/The gold baseball - silent.mp4": "92f55a294d9ebdcecb79d8d3fe517bf9c240b85506be5b330984ce9045ffd4f6"
+  "media/The gold baseball - silent.mp4": "92f55a294d9ebdcecb79d8d3fe517bf9c240b85506be5b330984ce9045ffd4f6",
+  "media/roster-1972.png": "5324fb0aaab617c7066977940a3b82e898458cd10df1b5c91fcb09e20b6fb12a",
+  "media/roster-1973.png": "00bcc7dcb3506cf8579a7dc93ddbf359acb3afee5b3d577b6aa07238cb4b47f2",
+  "media/roster-1974.png": "f0015b56290807eb6dee34d90f0728631f361ec5fb70aef873fe2be1468bdcb7",
+  "media/roster-1975.png": "366578856d51bec113bd70d392465b311294c8b61ba28b2df5e123a79b77f734",
+  "media/roster-1976.png": "19521249ad421511d9e38046e3b8516ec8fb8e79fe38ec3c1d84ca78c3c1fd59",
+  "media/roster-1977.png": "748243cb33f0621b6d6f4b6ae5d2467655ce96af1a612984324da28eb674c25b",
+  "media/roster-1978.png": "7b2a370c737ef9afbdaa8712b28e382b222062e9625d4afc2ea6507a894ba6e3",
+  "media/roster-1979.png": "f26b777cceee8f9b518be7300edfa480df248fa41aed1169423dc53985e8c55c",
+  "media/roster-1980.png": "0c864c8f84084950c824758bdbf72e2fa1598ea5f027f47c371cab107e415610"
 }
