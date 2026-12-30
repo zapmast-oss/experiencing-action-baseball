@@ -1,0 +1,348 @@
+
+:root{color-scheme:dark;--gold:#e4b76b;--cream:#fff4d8;--edge:#c5a97645;--muted:#b4bfcb;--ink:#070f19;--serif:'Baskerville Old Face',Baskerville,'Times New Roman',serif}
+*{box-sizing:border-box}html,body{margin:0;background:var(--ink);color:var(--cream);font:15px/1.5 'Segoe UI',Arial,sans-serif}body{min-height:100dvh}button,a{font:inherit;color:inherit;text-decoration:none;cursor:pointer}
+button{border:1px solid var(--edge);background:#101e2bd9;color:#f6e3be;padding:10px 15px;border-radius:3px;transition:.16s}
+button:hover,a:hover,button:focus-visible,a:focus-visible{color:#fff;border-color:var(--gold);outline-offset:4px}
+button[aria-pressed=true]{color:#181207;background:linear-gradient(120deg,#ffe0a2,#c89b51);border-color:#f5cf8b}
+header,footer{display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,3.4vw,70px);border-bottom:1px solid var(--edge);gap:12px}
+header{height:72px;background:linear-gradient(#101e2c,#06101d)}
+.brand{display:flex;gap:20px;align-items:center}
+.brand b{font:700 32px/1 var(--serif);color:#eed09a;letter-spacing:-1px;border-right:1px solid var(--edge);padding-right:20px}
+.cap,.kicker,footer{font:600 11px/1.5 'Segoe UI',sans-serif;letter-spacing:.19em;text-transform:uppercase}
+header .cap{color:#e5d0ac}.kicker{color:var(--gold)}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(360px,33vw,560px);min-height:calc(100dvh - 117px)}
+#stage{position:relative;display:flex;align-items:center;justify-content:center;min-height:560px;background:#040b15 url("park.png") center/100% 100% no-repeat;overflow:hidden;isolation:isolate}
+#stage:before{content:"";position:absolute;inset:0;backdrop-filter:blur(1.1px);background:radial-gradient(ellipse at 49% 52%,#00142d08,#0310231c 61%,#0106104e);z-index:-1}
+canvas,#fallback{position:absolute;width:100%;height:100%;inset:0;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}#fallback{object-fit:contain}
+#status{position:absolute;top:22px;left:22px;color:#d6deeb;letter-spacing:.15em;font:600 10px 'Segoe UI';text-transform:uppercase;pointer-events:none}
+#tools{position:absolute;right:17px;bottom:18px;display:grid;gap:6px}
+#tools button{min-width:43px;min-height:41px;font:22px/1 var(--serif);background:#040f1ceb;padding:6px}
+aside{border-left:1px solid var(--edge);padding:clamp(24px,4vh,64px) clamp(25px,3.1vw,60px);background:linear-gradient(155deg,#122436,#07111e 60%);display:flex;flex-direction:column;justify-content:center}
+h1,h2,p{margin:0}h1{font:400 clamp(44px,4.35vw,88px)/1.05 var(--serif);letter-spacing:-.045em;margin:8px 0 10px}
+p{color:var(--muted);font-size:14px}
+.sep{height:1px;background:linear-gradient(90deg,var(--gold),var(--edge) 76%);margin:clamp(15px,2.55vh,29px) 0}
+nav{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:10px 0 12px}
+nav button{font-size:14px;padding:10px 3px}
+time{font:24px var(--serif)}
+#years{display:flex;gap:9px;margin-top:10px}
+#years button{width:50%;display:flex;align-items:center;gap:10px;padding:9px;justify-content:center}
+#years img{width:34px}
+#story{margin:16px 0 8px;min-height:104px}
+#story h2{font:normal 28px/1.18 var(--serif);margin-bottom:8px;color:#f6dfb0}
+#story p{font-size:14px}
+#story dt{color:var(--muted)}
+#story dl{display:grid;grid-template-columns:1fr 1fr;font-size:13px;gap:5px;margin:8px 0}dd{margin:0;text-align:right}
+#media{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+#media button{border:0;padding:0;background:none;color:var(--gold);font-weight:600;font-size:14px}
+#media a{font-size:13px;color:#cbd6e7;border-bottom:1px dotted #cbd6e774}
+footer{min-height:45px;border-bottom:0;border-top:1px solid var(--edge);color:#9dafba;font-size:10px;letter-spacing:.14em}
+dialog{background:#07111c;border:1px solid var(--edge);padding:15px;width:fit-content;max-width:96vw;max-height:98vh;margin:auto}dialog::backdrop{background:#030913ed}
+dialog button{position:absolute;top:18px;right:18px;z-index:2}
+video{display:block;width:auto;height:min(85vh,108vw);object-fit:contain;max-width:100%}
+@media(max-width:820px){header{height:59px}.brand{gap:10px}.brand b{font-size:26px;padding-right:10px}.brand .cap{font-size:9px}.season{font-size:9px;letter-spacing:.08em}main{display:block}#stage{height:min(76dvh,124vw);min-height:350px}aside{border-left:none;padding:24px}#status{top:10px;left:10px}#tools{bottom:9px;right:10px}footer{font-size:8px;letter-spacing:.09em}#tools button{min-width:34px;min-height:32px}}@media(max-width:500px){.brand .cap{max-width:144px}.season{max-width:92px;text-align:right}#status{font-size:8px}}
+
+/* Championship records and scorebook */
+aside.pilot{padding-block:clamp(16px,2.7vh,36px)}
+.pilot>p,.pilot>.kicker,.pilot>.sep{display:none}
+.pilot h1{font-size:clamp(34px,3vw,48px);margin:0}
+.pilot nav{margin:14px 0 0}
+.pilot nav button,.pilot #years button{padding:6px 2px}
+.pilot #years{gap:6px;margin-top:6px}
+.pilot #story{margin:clamp(13px,2.25vh,24px) 0 0}
+.pilot #media{margin-top:14px;gap:12px;border-top:1px solid var(--edge);padding-top:12px}
+.winner,.honors,.library,.scores td span,#scorebook li{display:flex;align-items:baseline;justify-content:space-between}
+.pilot #story h2,.winner strong{font:normal clamp(33px,2.7vw,46px)/1.1 var(--serif);letter-spacing:-.025em;margin:3px 0 0;color:var(--cream)}
+.winner strong{color:var(--gold)}
+.opponent{color:#e4d6bc}
+.pilot #story .recap{font-size:14px;color:#c4cfda;margin:12px 0 15px;line-height:1.46}
+.scores,#scorebook table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.scores thead th,#scorebook thead th{font:600 10px/1.25 'Segoe UI',sans-serif;color:#b2c1ce;letter-spacing:.105em;text-transform:uppercase}
+.scores tr{position:relative;border-top:1px solid #c5a97629;height:clamp(24px,3.14vh,34px);color:#b7c4d3;font-size:13.5px}
+.scores thead tr{border-color:var(--edge)}
+.scores th,.scores td{padding:0 4px;text-align:left}
+.scores tr>:first-child{padding-left:0;width:15%}
+.scores tr>:nth-child(2){width:18%}
+.scores tr>:nth-child(3),.scores tr>:nth-child(4){padding-right:4%}
+.scores tr>:last-child{padding-right:0;text-align:right;width:9%}
+.scores tbody tr:last-child{background:#eab2570c}
+.scores .line{background:none;border:0;color:var(--gold);padding:1px 6px;font:600 14px/1 'Segoe UI'}
+.scores .line:after{content:"";position:absolute;inset:0}
+.scores tbody tr:hover,.scores tr:focus-within{background:#eab25721}
+.scores b{font-size:15px;font-weight:500}
+.scores .won,.scores .won b{font-weight:600;color:#ffdda0}
+.honors{border-top:1px solid var(--edge);padding-top:13px;font-size:16px}
+.honors .kicker{display:block;margin-bottom:1px;font-size:10px;letter-spacing:.145em}
+.honors div:last-child{text-align:right}
+.library{gap:7px;margin-top:15px}
+.library button,#scorebook button{font:600 13px/1.3 'Segoe UI',sans-serif;padding:8px 9px}
+.library button{flex:1 1 auto}
+#scorebook{width:min(720px,95vw);overflow:auto;max-height:90dvh;padding:clamp(20px,3vw,40px);color:var(--cream);background:linear-gradient(150deg,#152a40,#06101d 78%);border-color:#cbab6c85}
+#scorebook button{position:static}
+#scorebook .dismiss{position:absolute;right:15px;top:14px}
+#scorebook h2{font:400 clamp(29px,3vw,42px)/1.1 var(--serif);margin:8px 0 18px}
+#scorebook h3{font:400 24px/1.2 var(--serif);color:#f6dfb0;margin:16px 0 5px}
+#scorebook .tabs,#scorebook .games{display:flex;gap:6px;margin:14px 0 20px}
+#scorebook .tabs button,#scorebook .games button{flex:1}
+#scorebook .games button{font:21px var(--serif);padding:5px}
+#scorebook .box{overflow:auto}
+#scorebook table{margin:18px 0}
+#scorebook table tr{border-block:1px solid var(--edge)}
+#scorebook table td,#scorebook table th{padding:7px 4px;text-align:center}
+#scorebook .total{color:var(--gold);font-weight:bold;border-left:1px solid var(--edge)}
+#scorebook .highlight{font-size:16px;color:#eee5d2;margin-bottom:10px}
+#scorebook .refs{border-top:1px solid var(--edge);margin-top:18px;padding-top:15px}
+#scorebook .kicker{margin-bottom:6px}
+#scorebook a{color:#e6ce9f;border-bottom:1px dotted var(--edge);font-size:14px}
+#scorebook a:hover{color:#fff}
+#scorebook ul{padding:0;margin:12px 0}
+#scorebook li{gap:5px;border-top:1px solid #b9ccde18;font-size:14px;color:var(--muted);padding:4px 0}
+#scorebook .lists{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+#scorebook .lists .kicker{margin-top:12px}
+#scorebook small{float:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+#scorebook code{font-size:12px;color:#e6ce9f;display:block;overflow-wrap:anywhere;margin:4px 0 12px}
+@media(max-height:865px) and (min-width:821px){
+ aside.pilot{padding-block:13px}
+ .pilot h1{display:none}
+ .pilot nav{margin-top:0}
+ .pilot #years img{width:27px}
+ .pilot #story{margin-top:13px}
+ .pilot #story .recap{font-size:13px;margin:8px 0 11px}
+ .pilot #story h2,.winner strong{font-size:33px}
+ .pilot #media{margin-top:10px;padding-top:8px;row-gap:3px}
+ .honors{padding-top:9px;font-size:14px}
+ .library{margin-top:10px}
+ .library button{padding:6px}
+}
+@media(max-width:1120px){.pilot{padding-inline:20px}.scores tr{font-size:13px}.library button{font-size:12px;padding-inline:5px}.pilot #media{gap:7px}.pilot #media button,.pilot #media a{font-size:12px}}
+@media(max-width:650px){#scorebook .lists{grid-template-columns:1fr}#scorebook table{font-size:12px}#scorebook .tabs button{padding:7px 4px;font-size:12px}#scorebook li{flex-wrap:wrap}#scorebook .dismiss{font-size:12px;padding:5px}#scorebook>.kicker{font-size:9px}}
+@media(max-width:375px){.pilot{padding-inline:12px}.scores tr>:nth-child(3),.scores tr>:nth-child(4){padding-right:2%}.scores tr{font-size:12px}.scores th,.scores td{padding-inline:2px}.pilot #story h2,.winner strong{font-size:29px}}
+
+
+/* Grand Series Cup archive. Keep the original stage, typefaces and materials. */
+aside h1{font-size:clamp(34px,3.18vw,58px)}
+aside #years{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:8px}
+aside #years button{width:100%;gap:7px;padding:5px 1px}
+aside #years img{width:24px;height:24px;object-fit:contain}
+aside #years time{font-size:21px}
+aside.pilot{padding-block:12px}
+.pilot h1{font-size:clamp(32px,2.86vw,49px)}
+.pilot nav{margin-top:9px}
+.pilot #years button{padding:4px 0}
+.pilot #story{margin:14px 0 0}
+.pilot #story h2,.winner strong{font-size:clamp(27px,2.4vw,41px)}
+.pilot #story .recap{margin:9px 0 11px}
+.pilot .scores tr{height:clamp(24px,3vh,36px)}
+.pilot .scores td span{gap:5px;white-space:nowrap}
+.pilot .honors{padding-top:10px}
+.pilot .library{margin-top:11px}
+.pilot #media{margin-top:11px;padding-top:10px}
+.pilot .honors .kicker{letter-spacing:.11em}
+#scorebook .box:focus-visible,button:focus-visible,a:focus-visible,canvas:focus-visible{outline:2px solid #fbd997;outline-offset:2px}
+#scorebook .lists li{flex-wrap:wrap}
+#scorebook .box{scrollbar-color:var(--gold) var(--ink)}
+@media(min-width:821px) and (max-height:880px){
+ aside:not(.pilot){padding-block:16px}
+ aside:not(.pilot) .sep{margin:13px 0}
+ .pilot h1{display:none}
+ .pilot nav{margin-top:0}
+ .pilot #years button{padding-block:2px}
+ .pilot #years img{width:21px;height:21px}
+ .pilot #years time{font-size:19px}
+ .pilot #story{margin-top:10px}
+ .pilot #story .recap{margin:6px 0 7px;line-height:1.34}
+ .pilot .scores tr{height:24px}
+ .pilot .honors{padding-top:7px}
+ .pilot .library{margin-top:7px}
+ .pilot #media{margin-top:8px;padding-top:6px}
+ .pilot .library button{padding-block:5px}
+}
+@media(max-width:1250px){
+ aside{padding-inline:20px}
+ .pilot .scores tr{font-size:12px}
+ .pilot .scores tr>:nth-child(3),.pilot .scores tr>:nth-child(4){padding-right:2.5%}
+ #media{gap:9px}
+ #media button,#media a{font-size:12px}
+}
+@media(max-width:820px){
+ .pilot h1{display:block}
+ aside.pilot{padding-block:20px}
+ aside h1{font-size:clamp(32px,8.65vw,45px)}
+ .pilot .scores tr{height:32px}
+ #scorebook .games{gap:4px}
+ .pilot #story h2,.winner strong{font-size:clamp(26px,7.4vw,36px)}
+}
+@media(max-width:399px){
+ aside,aside.pilot{padding-inline:12px}
+ aside #years button{gap:4px}
+ aside #years img{width:20px;height:20px}
+ aside #years time{font-size:19px}
+ .pilot .scores tr{font-size:11.5px}
+ .pilot .scores td span{gap:2px}
+ .pilot .honors .kicker{font-size:9px}
+ .pilot #story h2,.winner strong{font-size:25px}
+}
+
+
+/* The tenth position is an open season. Completed records use the original scorebook. */
+#season81{width:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin-top:6px;padding:5px 12px;color:var(--gold);border-color:#d9b572b0;background:#b5862d0a}
+#season81 time{font-size:21px;text-align:left}
+#season81 span:first-of-type{text-transform:uppercase;font-size:10px;letter-spacing:.18em;font-weight:600}
+#season81 span:last-child{text-align:right;font:22px/1 var(--serif)}
+#season81:hover,#season81:focus-visible{border-color:#ffdda0;background:#88652e33}
+#season81[aria-pressed=true]{color:#1c1507;background:linear-gradient(120deg,#ffe0a2,#c89b51);border-color:#f5cf8b}
+aside.quest #story{margin-top:clamp(16px,2.6vh,34px)}
+.quest #story h2{font:normal clamp(32px,2.8vw,48px)/1.02 var(--serif);letter-spacing:-.025em;color:var(--cream);margin:8px 0 10px}
+.quest #story .asof{font-size:13px;color:#c7d5e5;font-variant-numeric:tabular-nums}
+.quest #story .asof time{font:600 13px 'Segoe UI',sans-serif;color:#f0d7a5}
+.quest .holder{margin:13px 0 10px;line-height:1.46}
+.quest #story .races{border-top:1px solid var(--edge);border-bottom:1px solid var(--edge);padding:10px 0;display:grid;gap:9px}
+.quest #story .races p,.quest #story .holder{color:#d3dce6;line-height:1.45}
+.races strong{color:#f5d293;margin-right:5px;font-weight:600}
+.quest #story .question{font:italic 24px/1.2 var(--serif);color:#fff3cf;margin:12px 0}
+.editions{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;row-gap:9px;column-gap:4px}
+.editions a{color:#cbd6e7;font-size:13px;border-bottom:1px dotted #cbd6e773}
+.editions a:first-child{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;width:100%;background:#101e2bd9;border:1px solid #c5a97675;padding:8px 10px;border-radius:3px;color:var(--gold);font-size:14px;font-weight:600}
+.editions a small{font-size:12px;font-weight:400;color:#d8dce0}
+.editions a:hover,.editions a:focus-visible{color:#fff;border-color:var(--gold)}
+@media(min-width:821px) and (max-height:975px){
+ .pilot #season81{padding-block:3px}
+ .pilot:not(.quest) #story{margin-top:10px}
+ .pilot:not(.quest) .scores tr{height:clamp(23px,2.83vh,28px)}
+}
+@media(min-width:821px) and (max-height:880px){
+ .pilot #season81{padding-block:2px}
+ aside.quest #story{margin-top:10px}
+ .quest #story h2{font-size:30px;margin:4px 0 6px}
+ .quest #story p,.quest #story .asof,.quest #story .asof time{font-size:12.5px}
+ .quest #story .races p,.quest #story .holder{line-height:1.32}
+ .quest #story .holder{margin:7px 0}
+ .quest #story .races{padding:6px 0;gap:5px}
+ .quest #story .question{font-size:21px;margin:6px 0}
+ .editions{row-gap:6px}
+ .editions a:first-child{padding-block:6px}
+}
+@media(max-width:1120px){.editions a{font-size:12px}.editions a:first-child{font-size:13px;padding-inline:7px}.editions a small{font-size:11px}.quest #story .asof,.quest #story .asof time{font-size:12px}}
+@media(max-width:820px){#season81{min-height:40px}.editions a{padding-block:6px}.quest #story h2{font-size:36px}.editions a:first-child{padding-block:10px}}
+@media(max-width:370px){.editions a{font-size:11px}.quest #story .kicker{letter-spacing:.12em}.quest #story .asof,.quest #story .asof time{font-size:11.5px}.editions a:first-child{font-size:12px}}
+
+
+/* Portable exhibit */
+.skip{position:absolute;left:16px;top:-100px;z-index:10;background:#09192b;padding:10px}
+.skip:focus{top:10px}
+#stage{min-width:0}
+#tools button{min-width:44px;min-height:44px}
+#tools #ballControl{font:600 16px Arial,sans-serif}
+#tools button:focus-visible,.scores .line:focus-visible{outline-offset:-3px}
+#status{padding:4px 7px;border-radius:2px;background:#020915a8;color:#f1e7ce}
+#stage noscript{max-width:75%;z-index:3}
+#stage noscript p{color:white;background:#040d1f;padding:16px}
+#fallback{touch-action:auto;cursor:auto}
+#returnCup{display:none}
+#story details{margin-top:10px;font-size:15px}
+#story summary{cursor:pointer;color:var(--gold);padding:7px 0}
+#story details p{font:21px/1.48 var(--serif);color:#f6e8cf;margin-top:5px}
+#scorebook .refs p,#scorebook section>p{margin:8px 0}
+#scorebook .refs strong{color:#f5d293}
+#scorebook .offnote,.offnote{display:block;font-size:13px;color:#becbdc;border-top:1px solid var(--edge);padding-top:12px;margin-top:20px}
+.offnote[hidden]{display:none}
+#scorebook .tabs button,#scorebook .games button{min-width:0;min-height:40px}
+#scorebook .lists a{line-height:1.85}
+#scorebook .dismiss{background:#101e2b}
+#filmError{margin:50px auto 0;padding:20px}
+#filmError:not([hidden])~video{display:none}
+html:has(dialog[open]){overflow:hidden}
+@media(min-width:821px){
+ #stage{position:sticky;align-self:start;top:0;height:calc(100dvh - 117px);min-height:470px}
+ aside{min-width:0}
+}
+@media(max-width:820px),(max-width:980px) and (orientation:portrait){
+ main{display:block;min-height:auto}
+ header{height:55px}
+ #stage{position:relative;height:min(54svh,116vw);min-height:290px}
+ #status{top:9px;left:8px;font-size:9px}
+ #tools{right:9px;bottom:10px;gap:4px}
+ #tools button{min-width:42px;min-height:42px}
+ aside,aside.pilot{padding:18px max(16px,calc((100% - 650px)/2)) 24px;border:0}
+ aside>p:not(#help),aside>.kicker:first-child,aside>.sep:first-of-type{display:none}
+ aside:not(.pilot) h1+.sep,aside:not(.pilot)>p:not(#help)+.sep{display:none}
+ aside:not(.pilot) h1{margin:0 0 8px;font-size:clamp(34px,7.85vw,46px)}
+ .pilot h1{display:block}
+ aside>.sep{margin:11px 0}
+ aside nav,.pilot nav{margin:5px 0 8px}
+ nav button,aside #years button,aside #season81,.library button,#scorebook button{min-height:44px}
+ #help{font-size:14px;line-height:1.4}
+ #years button time{font-size:21px}
+ .pilot #returnCup{display:block;border:0;background:none;color:var(--gold);padding:10px 0;text-align:left;width:fit-content}
+ .pilot #story,.pilot.quest #story{margin-top:0}
+ .pilot .scores tr{height:39px;font-size:14px}
+ .pilot .scores tr>:nth-child(3),.pilot .scores tr>:nth-child(4){padding-right:2%}
+ .pilot .scores td span{gap:3px}
+ #story .recap,#story p,.quest #story p{font-size:15px}
+ .pilot .honors{font-size:15px}
+ #media a,#media button,.pilot #media a,.pilot #media button{display:inline-flex;align-items:center;font-size:14px;min-height:40px}
+ #media,.pilot #media{gap:4px 14px}
+ .editions a{align-content:center;min-height:42px}
+ footer{min-height:48px;letter-spacing:.055em}
+ footer span:last-child{text-align:right}
+ #scorebook .dismiss{min-height:38px;padding:6px 10px}
+ #scorebook table{font-size:13px}
+ #scorebook .tabs button{padding-inline:3px}
+ #scorebook .games button{font-size:19px;padding:2px}
+ #scorebook .lists a{line-height:2.2}
+}
+@media(max-width:430px){
+ .brand .cap{max-width:115px}
+ #scorebook{padding:18px 14px}
+ #scorebook h2{font-size:27px}
+ #scorebook .tabs button{font-size:12px}
+ #scorebook .games{gap:3px}
+ #scorebook table td,#scorebook table th{padding:7px 2px}
+ #scorebook .kicker{letter-spacing:.11em}
+ .pilot .scores tr{font-size:13px}
+ .pilot .scores th,.pilot .scores td{padding-inline:2px}
+ .scores thead th{font-size:9px;letter-spacing:.05em}
+ .library{gap:4px}
+ .library button{padding:5px 4px}
+ .pilot .honors .kicker{font-size:9px;letter-spacing:.07em}
+}
+@media(max-width:360px){
+ aside,aside.pilot{padding-inline:10px}
+ .pilot .scores tr{font-size:12px}
+ .scores b{font-size:13px}
+ .pilot #story h2,.winner strong{font-size:24px}
+ #scorebook .tabs button{font-size:11px}
+ .pilot .honors{gap:6px;flex-wrap:wrap}
+}
+@media(max-height:540px) and (orientation:landscape){
+ header{height:44px} #stage{height:83svh;min-height:265px}
+ video{max-height:82svh}
+}
+@media(pointer:coarse) and (min-width:821px){
+ aside #years button,#season81,nav button,.library button{min-height:42px}
+ .pilot .scores tr{height:36px}
+ #scorebook .dismiss{min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+#tools[hidden],#fallback[hidden],canvas[hidden]{display:none!important}
+#scorebook .refs a{line-height:1.85}
+#scorebook .dismiss{position:sticky;display:block;z-index:3;top:0;margin-left:auto;margin-bottom:-30px;box-shadow:0 2px 5px #05101d80}
+#scorebook>.kicker{padding-right:62px;min-height:22px}
+#scorebook .box{scrollbar-width:thin}
+.pilot .scores tr>:nth-child(4){border-left:1px solid #c5a97626;padding-left:2%}
+@media(pointer:coarse){
+ .pilot:not(.quest) .scores tbody tr{height:40px}
+ .pilot:not(.quest) .scores .line{min-height:35px}
+ #scorebook .lists a,#scorebook .refs a{display:inline-block;min-height:32px}
+ #scorebook .dismiss{min-height:42px}
+ #scorebook .games button{min-height:44px}
+ .pilot:not(.quest) .scores tr{font-size:14px}
+}
+@media(max-width:385px){
+ .pilot:not(.quest) .scores tr{font-size:12px}
+ .pilot .scores tr>:nth-child(4){padding-left:1.5%}
+}
+@media(max-width:340px){.scores thead th{font-size:8px;letter-spacing:0}.pilot .scores tr>:nth-child(3),.pilot .scores tr>:nth-child(4){padding-right:1%}}
+
+button,a,summary{touch-action:manipulation}

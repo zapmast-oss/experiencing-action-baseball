@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Grand Series Cup • Action Baseball League</title>
+<meta name="description" content="Explore the Grand Series Cup, all nine ABL champions and the pennant races as of September 1, 1981.">
+<link rel="stylesheet" href="assets/exhibit.css">
+<link rel="preload" href="assets/cup.js" as="script">
+<link rel="icon" href="data:,"></head>
+<body>
+<a class="skip" href="#views">Skip to Cup controls</a>
+<header><div class="brand"><b>ABL</b><span class="cap">Action Baseball League</span></div><div class="cap season">September 1981</div></header>
+<main>
+<section id="stage" aria-label="Interactive model">
+<canvas tabindex="0" aria-label="Grand Series Cup. Drag or use arrow keys to rotate and pan. Select a season from 1972 through 1981 with the year buttons. Use the wheel or plus and minus to zoom. Space pauses or resumes the ball. Home resets."></canvas>
+<img id="fallback" alt="Front render of the Grand Series Cup" hidden>
+<noscript><p>Enable JavaScript for the model and scorebook. The photographs below remain available.</p></noscript><span id="status" role="status">Preparing the Cup…</span>
+<div id="tools"><button id="ballControl" title="Pause ball" aria-label="Pause ball">Ⅱ</button><button title="Zoom in" aria-label="Zoom in" id="zin">+</button><button title="Zoom out" aria-label="Zoom out" id="zout">−</button><button title="Reset view" aria-label="Reset view" id="home">↺</button></div>
+</section>
+<aside>
+<div class="kicker">Action Baseball League</div>
+<h1>Grand Series Cup</h1>
+<p>One trophy passes from champion to champion. The Detroit Dukes hold it as the 1981 pennant races enter September.</p>
+<div class="sep"></div>
+<div class="kicker">Explore the Cup</div>
+<nav id="views" tabindex="-1" aria-label="Cup views"><button data-view="front" aria-pressed="true">Front</button><button data-view="side">Profile</button><button data-view="back">Charter</button></nav>
+<p id="help">Drag to turn or pan. Pinch or scroll to zoom. Tap a plaque or choose a year below.</p>
+<div class="sep"></div>
+<div class="kicker">Champions &nbsp; / &nbsp; 1972–1980</div>
+<div id="years" role="group" aria-label="Choose a championship year"></div>
+<button id="season81" data-view="1981" aria-controls="story" aria-label="1981 Championship Season in Progress">
+<time datetime="1981">1981</time><span>Pennant races</span><span aria-hidden="true">›</span></button>
+<template id="race81">
+<div class="kicker">Championship Season in Progress</div>
+<h2>The Quest for the<br>Tenth Champion</h2>
+<p class="asof"><time datetime="1981-09-01">September 1, 1981</time> &nbsp;·&nbsp; Games through August 31</p>
+<p class="holder">The Detroit Dukes still hold the Cup. At 67–65, they trail Dallas by six games in the NBC Central.</p>
+<div class="races">
+<p><strong>NBC wild card</strong> Chicago and Miami share the lead at 71–60. Detroit is 4½ games back.</p>
+<p><strong>ABC West</strong> Las Vegas (72–59) leads Denver and Seattle (both 72–60) by half a game.</p>
+</div>
+<p class="question">Who will be the tenth?</p>
+<div class="editions" role="group" aria-label="Experiencing Action Baseball coverage, opens in a new tab">
+<a href="https://zapmast-oss.github.io/experiencing-action-baseball/releases/1981-09-01_1981-08-31_c9a3e34d0d7f20b4/standings/quest-for-the-tourney.html" target="_blank" rel="noopener noreferrer"><span>The Quest for the Tourney</span><small>Playoff picture ↗</small></a>
+<a href="https://zapmast-oss.github.io/experiencing-action-baseball/releases/1981-09-01_1981-08-31_c9a3e34d0d7f20b4/standings/index.html" target="_blank" rel="noopener noreferrer">Standings ↗</a>
+<a href="https://zapmast-oss.github.io/experiencing-action-baseball/releases/1981-09-01_1981-08-31_c9a3e34d0d7f20b4/newsroom/index.html" target="_blank" rel="noopener noreferrer">Newsroom ↗</a>
+<a href="https://zapmast-oss.github.io/experiencing-action-baseball/" target="_blank" rel="noopener noreferrer">Latest EAB edition ↗</a>
+</div><small class="offnote offline" hidden>Offline · The September standings remain here. EAB links need a connection.</small>
+</template>
+
+<button id="returnCup">↑ Back to the Cup</button>
+<section id="story" aria-atomic="true" aria-live="polite"></section>
+<div class="sep"></div>
+<div id="media"><button id="play">▷ &nbsp;Turntable</button><button id="detail">▷ &nbsp;Baseball</button><a href="media/01 Front.png" target="_blank" rel="noopener noreferrer">Portrait</a><a href="media/04 Charter.png" target="_blank" rel="noopener noreferrer">Inscription</a><a href="media/05 Inaugural plates.png" target="_blank" rel="noopener noreferrer">Plaques</a></div>
+</aside>
+</main>
+<footer><span>Experiencing Action Baseball &nbsp; / &nbsp; September 1981</span><span>Tier I &nbsp; · &nbsp; 1972–1996</span></footer>
+<dialog aria-label="Cup films"><p hidden id="filmError" role="alert">This film could not be loaded. The exhibit and stills remain available.</p><button aria-label="Close film" id="close">Close</button><video aria-label="Silent Grand Series Cup preview" controls muted playsinline preload="none"></video></dialog>
+<script src="assets/clubs.js"></script>
+<dialog id="scorebook" aria-labelledby="booktitle">
+<button class="dismiss" autofocus>Close</button>
+<div class="kicker">1972 &nbsp; / &nbsp; Grand Series</div>
+<h2 aria-live="polite" id="booktitle"></h2>
+<section></section>
+</dialog>
+<script src="assets/seasons.js"></script>
+<script src="assets/stories.js"></script>
+<script src="assets/scorebook.js"></script>
+<script src="assets/viewer.js"></script>
+</body></html>
